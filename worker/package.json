@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "echo \"No build step \u2014 knowledge.js is generated at the repo root (npm run knowledge)\"",
+    "build": "echo \"No build step — knowledge.js is generated at the repo root (npm run knowledge)\"",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.177.0"
   }
 }
