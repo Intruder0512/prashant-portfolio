@@ -475,6 +475,33 @@ export const projects: Project[] = [
     motif: 'flow',
   },
   {
+    id: 'rastadrishti',
+    title: 'RastaDrishti — Fog Vision for Indian Roads',
+    client: 'Personal project · Open source',
+    genre: 'Computer Vision • On-device AI • Road Safety',
+    logline: 'A phone web app that clears fog from the rear-camera view in real time and marks the vehicles, people, animals and Indian road signs ahead — with driver-assist warnings, all running on the phone with nothing uploaded.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'WebGL (GLSL shaders)', 'ONNX Runtime Web', 'YOLOX', 'TensorFlow', 'Web Workers', 'PWA', 'GitHub Actions', 'Hostinger'],
+    build: [
+      'Real-time fog clearing in WebGL shaders: frames are averaged to cut noise, a dark-channel-style dehaze removes the fog veil while keeping colours such as brake lights, and edge-aware smoothing and sharpening bring out lane lines. A fog meter picks Light fog, Dense fog, Night boost or Off automatically.',
+      'On-device detection: YOLOX (Nano 3.7 MB or Tiny 20 MB) runs in a Web Worker through ONNX Runtime Web on multi-threaded WebAssembly, always searching the cleared picture for vehicles, people, animals, traffic lights and stop signs.',
+      'Indian road-sign reading: two small custom networks find and read 71 signs from the IRC:67 standard. They were trained in TensorFlow on synthetic data only — signs drawn from the standard, placed on road scenes with fog, blur, noise and darkness — then exported to ONNX. A sign is shown only when several looks agree.',
+      'Driver assist: distance to the vehicle in front from its width, a 2-second gap warning using GPS speed, lane-drift beeps from classic computer vision, and a closing warning from how fast an object grows on screen, which needs no calibration.',
+      'Built on Narendra Sisodiya’s open-source Fog Vision (MIT) and extended with detection, signs, assist, recording and offline support. Installable PWA that works without signal; GitHub Actions tests and builds every push for Hostinger.',
+    ],
+    features: ['Live fog clearing on the phone', 'Vehicles, people, animals', '71 Indian road signs', 'Distance & 2-second gap', 'Lane drift & closing alerts', 'Works offline · nothing uploaded'],
+    metrics: [
+      { value: '71', label: 'Indian road signs (IRC:67) read' },
+      { value: '~92/106', label: 'signs named correctly on unseen Bengaluru frames' },
+      { value: '±10%', label: 'distance, typically, up to 30 m' },
+      { value: '0', label: 'frames uploaded — all on-device' },
+    ],
+    featured: true,
+    blueprint: 'rastadrishti',
+    github: 'https://github.com/Intruder0512/fogvision',
+    palette: ocean,
+    motif: 'road',
+  },
+  {
     id: 'agri-edge',
     title: 'Physical AI at the Edge',
     client: 'AI Summit 2026',
@@ -806,10 +833,11 @@ export const skillEvidence: Record<string, string[]> = {
   'EfficientDet-Lite': ['Visionext — 28 ms on-device inference'],
   Textract: ['LMS AI Platform — chapter extraction & summarisation'],
   'TensorFlow Lite': ['Visionext Edge AI', 'Physical AI at the Edge'],
+  'TensorFlow': ['RastaDrishti — road-sign networks trained on synthetic data'],
   'Disaster Recovery': ['AWS DR Framework'],
   'Incident Readiness': ['Safelite L1 Health Check Automation'],
   FastAPI: ['MCP Tool Orchestration Hub', 'Indic Voice Translator — async job API'],
-  'GitHub Actions': ['Visionext Edge AI — build & deployment'],
+  'GitHub Actions': ['Visionext Edge AI — build & deployment', 'RastaDrishti — test, build and deploy'],
   'Azure DevOps': ['Data Bridge & HR Policy RAG — Azure Document Intelligence deployments'],
 };
 
@@ -973,6 +1001,12 @@ const NEW_BLUEPRINTS: Blueprint[] = [
     badges: ['Indic Voice Translator & Dubber · Open Source', 'Whisper · IndicTrans2 · Parler-TTS · FastAPI · Gradio', '21 languages · 0.42× real-time per language · one GPU'],
     legend: [{ color: '#1d4ed8', label: 'Speech recognition' }, { color: '#16a34a', label: 'Translation · Delivery' }, { color: '#b45309', label: 'Speech synthesis' }, { color: '#dc2626', label: 'A/V sync' }, { color: '#6d28d9', label: 'Interfaces · Output' }],
     tips: 14,
+  },
+  {
+    id: 'rastadrishti', label: 'RastaDrishti · On-device Fog Vision', group: 'POC & Code',
+    badges: ['RastaDrishti · Personal project · Open source', 'WebGL shaders · YOLOX · ONNX Runtime Web · React PWA', '71 Indian road signs · driver assist · nothing uploaded'],
+    legend: [{ color: '#6d28d9', label: 'Fog clearing · Detection' }, { color: '#b45309', label: 'Road signs · Training' }, { color: '#1d4ed8', label: 'Tracking · Fog meter' }, { color: '#dc2626', label: 'Driver assist' }, { color: '#16a34a', label: 'Delivery' }],
+    tips: 18,
   },
 ];
 const GROUP_ORDER = ['Real-world', 'POC & Code', 'Reference'];
